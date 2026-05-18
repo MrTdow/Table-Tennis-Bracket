@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table Tennis Tournament Bracket</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Table Tennis</p>
+      <h1 id="displayTitle">Tournament Bracket</h1>
+    </div>
+    <div class="header-actions">
+      <button id="printBtn" class="ghost-btn" type="button">Print</button>
+      <button id="saveBtn" type="button">Save</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="setup-panel" aria-labelledby="setupHeading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Setup</p>
+          <h2 id="setupHeading">Customize Tournament</h2>
+        </div>
+        <button id="resetBtn" class="danger-btn" type="button">Reset</button>
+      </div>
+
+      <label>
+        Tournament name
+        <input id="tournamentName" type="text" autocomplete="off">
+      </label>
+
+      <div class="form-grid">
+        <label>
+          Losses before elimination
+          <select id="lossLimit">
+            <option value="1">1 loss - single elimination</option>
+            <option value="2">2 losses - double elimination style</option>
+            <option value="3">3 losses - extended play</option>
+          </select>
+        </label>
+        <label>
+          Pairing style
+          <select id="pairingStyle">
+            <option value="seeded">Seeded order</option>
+            <option value="balanced">High seed vs low seed</option>
+            <option value="random">Random each round</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="team-editor">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">Teams</p>
+            <h2>Edit Players or Teams</h2>
+          </div>
+          <button id="addTeamBtn" class="ghost-btn" type="button">Add Team</button>
+        </div>
+        <div id="teamList" class="team-list"></div>
+      </div>
+
+      <div class="setup-actions">
+        <button id="generateBtn" type="button">Generate Bracket</button>
+        <button id="nextRoundBtn" class="ghost-btn" type="button">Build Next Round</button>
+      </div>
+    </section>
+
+    <section class="tournament-panel" aria-labelledby="bracketHeading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Bracket</p>
+          <h2 id="bracketHeading">Tournament Board</h2>
+        </div>
+        <span id="statusPill" class="status-pill">Ready</span>
+      </div>
+
+      <div id="championBanner" class="champion-banner hidden"></div>
+      <div id="standings" class="standings"></div>
+      <div id="bracket" class="bracket"></div>
+    </section>
+  </main>
+
+  <template id="teamRowTemplate">
+    <div class="team-row">
+      <span class="seed-label"></span>
+      <input class="team-name-input" type="text" autocomplete="off">
+      <button class="remove-team-btn icon-btn" type="button" aria-label="Remove team">×</button>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
