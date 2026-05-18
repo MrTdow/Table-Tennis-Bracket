@@ -123,7 +123,7 @@ function renderStandings() {
     card.className = `standing-card${team.eliminated ? " eliminated" : ""}`;
     card.innerHTML = `
       <strong>${escapeHtml(team.name || `Team ${team.seed}`)}</strong>
-      <span>${team.losses} ${team.losses === 1 ? "loss" : "losses"}${team.eliminated ? " • eliminated" : ""}</span>
+      <span>${team.losses} ${team.losses === 1 ? "loss" : "losses"}${team.eliminated ? " - eliminated" : ""}</span>
     `;
     elements.standings.append(card);
   });
@@ -146,11 +146,21 @@ function renderBracket() {
   state.rounds.forEach((round, roundIndex) => {
     const roundEl = document.createElement("div");
     roundEl.className = "round";
+    roundEl.style.setProperty("--round-depth", roundIndex);
     roundEl.innerHTML = `<h3>Round ${roundIndex + 1}</h3>`;
 
     round.matches.forEach((match, matchIndex) => {
+      const slotEl = document.createElement("div");
+      slotEl.className = "match-slot";
+      slotEl.classList.add(matchIndex % 2 === 0 ? "pair-top" : "pair-bottom");
+      if (matchIndex % 2 === 1 || round.matches[matchIndex + 1]) {
+        slotEl.classList.add("has-pair");
+      }
+      if (roundIndex > 0) slotEl.classList.add("connect-from-left");
+      if (roundIndex < state.rounds.length - 1) slotEl.classList.add("connect-to-right");
+
       const matchEl = document.createElement("div");
-      matchEl.className = "match";
+      matchEl.className = `match${match.winnerId ? " match-complete" : ""}`;
       const playerA = getTeam(match.teamIds[0]);
       const playerB = getTeam(match.teamIds[1]);
       const isBye = match.teamIds.length === 1;
@@ -170,7 +180,8 @@ function renderBracket() {
       } else {
         matchEl.append(createEntrant(match, playerB));
       }
-      roundEl.append(matchEl);
+      slotEl.append(matchEl);
+      roundEl.append(slotEl);
     });
 
     elements.bracket.append(roundEl);
