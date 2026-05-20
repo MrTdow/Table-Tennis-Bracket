@@ -1,4 +1,9 @@
 const STORAGE_KEY = "tableTennisTournamentBracket.v1";
+const DEFAULT_TITLE = "Tournament Bracket";
+const LEGACY_TITLES = new Set([
+  "Table Tennis Tournament",
+  "Table Tennis Tournament Bracket"
+]);
 
 const starterTeams = [
   "Team 1",
@@ -34,7 +39,7 @@ const elements = {
 
 function createDefaultState() {
   return {
-    name: "Tournament Bracket",
+    name: DEFAULT_TITLE,
     lossLimit: 1,
     pairingStyle: "seeded",
     teams: starterTeams.map((name, index) => createTeam(name, index + 1)),
@@ -57,6 +62,9 @@ function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (saved && Array.isArray(saved.teams)) {
+      if (!saved.name || LEGACY_TITLES.has(saved.name)) {
+        saved.name = DEFAULT_TITLE;
+      }
       return saved;
     }
   } catch (error) {
@@ -69,9 +77,15 @@ function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 }
 
+function getTournamentTitle() {
+  return state.name?.trim() || DEFAULT_TITLE;
+}
+
 function render() {
-  elements.displayTitle.textContent = state.name || "Tournament Bracket";
-  elements.tournamentName.value = state.name;
+  const title = getTournamentTitle();
+  elements.displayTitle.textContent = title;
+  elements.tournamentName.value = state.name || "";
+  document.title = title;
   elements.lossLimit.value = String(state.lossLimit);
   elements.pairingStyle.value = state.pairingStyle;
   renderTeams();
@@ -334,7 +348,7 @@ function escapeHtml(value) {
 }
 
 elements.tournamentName.addEventListener("input", () => {
-  state.name = elements.tournamentName.value;
+  state.name = elements.tournamentName.value.trimStart();
   render();
 });
 
