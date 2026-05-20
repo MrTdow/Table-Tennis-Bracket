@@ -34,7 +34,7 @@ const elements = {
 
 function createDefaultState() {
   return {
-    name: "Table Tennis Tournament",
+    name: "Tournament Bracket",
     lossLimit: 1,
     pairingStyle: "seeded",
     teams: starterTeams.map((name, index) => createTeam(name, index + 1)),
@@ -70,7 +70,7 @@ function saveState() {
 }
 
 function render() {
-  elements.displayTitle.textContent = state.name || "Table Tennis Tournament";
+  elements.displayTitle.textContent = state.name || "Tournament Bracket";
   elements.tournamentName.value = state.name;
   elements.lossLimit.value = String(state.lossLimit);
   elements.pairingStyle.value = state.pairingStyle;
